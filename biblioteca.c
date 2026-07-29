@@ -364,7 +364,7 @@ void returnBook(Book* root, char* title, char* username, char* password) {
     if (compareStrings(title, root->title) == 0) {
         if (root->amount < root->maxAmount) { // Verifica se o livro foi alugado
             for (int i = 0; i < MAX; i++) {
-                if (root->rentedBy[i] != NULL && strnicmp(root->rentedBy[i]->name, username, strlen(username)) == 0) {
+                if (root->rentedBy[i] != NULL && strcmp(root->rentedBy[i]->name, username) == 0) {
                     if (root->rentedBy[i]->passwordhash == hashPassword(password)) {
                         free(root->rentedBy[i]); // Libera a memória do usuário
                         root->rentedBy[i] = NULL; // Marca como disponível
@@ -572,4 +572,3 @@ int main(void){
    
     return 0;
 }
-
